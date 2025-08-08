@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraMode - Shopping Cart</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      line-height: 1.6;
+      background: #F7E7CE;
+      color: #1C1C1C;
+    }
+    header {
+      background: #1C1C1C;
+      color: #fff;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(205, 127, 50, 0.3);
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #fff;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 215, 0, 0.2);
+      transform: translateY(-2px);
+    }
+    .nav-links a.active {
+      background: rgba(255, 215, 0, 0.3);
+    }
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .page-header {
+      background: #1C1C1C;
+      color: white;
+      text-align: center;
+      padding: 120px 20px 60px;
+      margin-bottom: 40px;
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .page-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .cart-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+
+    .cart-items {
+      background: rgba(250, 246, 240, 0.9);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      border: 2px solid #CD7F32;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto auto;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #CD7F32;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .item-details h3 {
+      color: #1C1C1C;
+      margin-bottom: 5px;
+    }
+    .item-details p {
+      color: #CD7F32;
+      font-weight: 500;
+    }
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quantity-btn {
+      background: #FFD700;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: bold;
+      color: #1C1C1C;
+    }
+    .quantity-btn:hover {
+      background: #CD7F32;
+      color: white;
+    }
+    .quantity {
+      font-weight: bold;
+      min-width: 30px;
+      text-align: center;
+    }
+    .item-price {
+      font-weight: bold;
+      color: #CD7F32;
+      font-size: 1.1rem;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #CD7F32;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    .remove-btn:hover {
+      color: #1C1C1C;
+    }
+
+    .cart-summary {
+      background: rgba(250, 246, 240, 0.9);
+      border-radius: 20px;
+      padding: 30px;
+      height: fit-content;
+      backdrop-filter: blur(10px);
+      border: 2px solid #CD7F32;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+    .summary-total {
+      border-top: 2px solid #CD7F32;
+      padding-top: 15px;
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .checkout-btn {
+      background: #FFD700;
+      color: #1C1C1C;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 20px;
+    }
+    .checkout-btn:hover {
+      background: #CD7F32;
+      transform: translateY(-2px);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .empty-cart h2 {
+      color: #1C1C1C;
+      margin-bottom: 20px;
+    }
+    .empty-cart p {
+      color: #CD7F32;
+      margin-bottom: 30px;
+    }
+    .continue-shopping {
+      background: linear-gradient(135deg, #FFD700 0%, #CD7F32 100%);
+      color: #1C1C1C;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    .continue-shopping:hover {
+      background: linear-gradient(135deg, #CD7F32 0%, #FFD700 100%);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: #1C1C1C;
+      color: #fff;
+      padding: 40px 20px 20px;
+      margin-top: 60px;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .footer-section h3 {
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    .footer-section p, .footer-section a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      line-height: 1.8;
+    }
+    .footer-section a:hover {
+      color: white;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .cart-item {
+        grid-template-columns: 80px 1fr;
+        gap: 15px;
+      }
+      .cart-item img {
+        width: 80px;
+        height: 80px;
+      }
+      .quantity-controls, .item-price {
+        grid-column: 1 / -1;
+        justify-self: center;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #1C1C1C;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        padding: 1rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(205, 127, 50, 0.3);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="home.html" class="logo">AuraMode</a>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="cart.html" class="active">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+    </nav>
+  </div>
+</header>
+
+<div class="page-header">
+  <h1>Shopping Cart</h1>
+  <p>Review your items and proceed to checkout</p>
+</div>
+
+<div class="cart-container">
+  <div class="cart-items">
+    <h2>Cart Items (3)</h2>
+    <div class="cart-item">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Summer Floral Dress">
+      <div class="item-details">
+        <h3>Summer Floral Dress</h3>
+        <p>Size: M | Color: Blue</p>
+      </div>
+      <div class="quantity-controls">
+        <button class="quantity-btn" onclick="updateQuantity(1, -1)">-</button>
+        <span class="quantity" id="qty1">1</span>
+        <button class="quantity-btn" onclick="updateQuantity(1, 1)">+</button>
+      </div>
+      <div class="item-price" id="price1">$89.99</div>
+      <button class="remove-btn" onclick="removeItem(1)">×</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=800&q=80" alt="Casual Blouse">
+      <div class="item-details">
+        <h3>Casual Blouse</h3>
+        <p>Size: S | Color: White</p>
+      </div>
+      <div class="quantity-controls">
+        <button class="quantity-btn" onclick="updateQuantity(2, -1)">-</button>
+        <span class="quantity" id="qty2">2</span>
+        <button class="quantity-btn" onclick="updateQuantity(2, 1)">+</button>
+      </div>
+      <div class="item-price" id="price2">$119.98</div>
+      <button class="remove-btn" onclick="removeItem(2)">×</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80" alt="Statement Necklace">
+      <div class="item-details">
+        <h3>Statement Necklace</h3>
+        <p>Color: Gold</p>
+      </div>
+      <div class="quantity-controls">
+        <button class="quantity-btn" onclick="updateQuantity(3, -1)">-</button>
+        <span class="quantity" id="qty3">1</span>
+        <button class="quantity-btn" onclick="updateQuantity(3, 1)">+</button>
+      </div>
+      <div class="item-price" id="price3">$29.99</div>
+      <button class="remove-btn" onclick="removeItem(3)">×</button>
+    </div>
+  </div>
+
+  <div class="cart-summary">
+    <h2>Order Summary</h2>
+    <div class="summary-item">
+      <span>Subtotal (4 items)</span>
+      <span id="subtotal">$239.96</span>
+    </div>
+    <div class="summary-item">
+      <span>Shipping</span>
+      <span>$9.99</span>
+    </div>
+    <div class="summary-item">
+      <span>Tax</span>
+      <span id="tax">$24.00</span>
+    </div>
+    <div class="summary-item summary-total">
+      <span>Total</span>
+      <span id="total">$273.95</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>About AuraMode</h3>
+      <p>We bring you the latest trends in women's fashion with premium quality and affordable prices. Your style, our passion.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <p><a href="home.html">Home</a></p>
+      <p><a href="categories.html">Categories</a></p>
+      <p><a href="product.html">Products</a></p>
+      <p><a href="about.html">About Us</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Customer Service</h3>
+      <p><a href="#contact">Contact Us</a></p>
+      <p><a href="#shipping">Shipping Info</a></p>
+      <p><a href="#returns">Returns</a></p>
+      <p><a href="#faq">FAQ</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Connect With Us</h3>
+      <p><a href="#facebook">Facebook</a></p>
+      <p><a href="#instagram">Instagram</a></p>
+      <p><a href="#twitter">Twitter</a></p>
+      <p><a href="#pinterest">Pinterest</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 AuraMode. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('active');
+  }
+
+  const prices = {
+    1: 89.99,
+    2: 59.99,
+    3: 29.99
+  };
+
+  function updateQuantity(itemId, change) {
+    const qtyElement = document.getElementById(`qty${itemId}`);
+    let currentQty = parseInt(qtyElement.textContent);
+    currentQty = Math.max(1, currentQty + change);
+    qtyElement.textContent = currentQty;
+    
+    const priceElement = document.getElementById(`price${itemId}`);
+    priceElement.textContent = `$${(prices[itemId] * currentQty).toFixed(2)}`;
+    
+    updateSummary();
+  }
+
+  function removeItem(itemId) {
+    const item = event.target.closest('.cart-item');
+    item.style.opacity = '0';
+    setTimeout(() => {
+      item.remove();
+      updateSummary();
+    }, 300);
+  }
+
+  function updateSummary() {
+    let subtotal = 0;
+    const items = document.querySelectorAll('.cart-item');
+    
+    items.forEach(item => {
+      const priceText = item.querySelector('.item-price').textContent;
+      const price = parseFloat(priceText.replace('$', ''));
+      subtotal += price;
+    });
+    
+    const shipping = 9.99;
+    const tax = subtotal * 0.1;
+    const total = subtotal + shipping + tax;
+    
+    document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+    document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+  }
+
+  function checkout() {
+    alert('Redirecting to checkout page...');
+  }
+</script>
+
+</body>
+</html>

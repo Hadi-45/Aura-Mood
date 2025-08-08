@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VERVE - Discover the latest women's fashion trends, clothing, and accessories. Shop stylish dresses, tops, bottoms, and more with premium quality and affordable prices.">
+  <meta name="keywords" content="women's fashion, clothing, dresses, tops, accessories, trendy fashion, online shopping">
+  <meta name="author" content="AuraMode Fashion">
+  <title>AuraMode - Women's Fashion & Style</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      line-height: 1.6;
+      background: #F7E7CE;
+      color: #1C1C1C;
+    }
+    header {
+      background: #1C1C1C;
+      color: #fff;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(205, 127, 50, 0.3);
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 215, 0, 0.2);
+      transform: translateY(-2px);
+    }
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: rgba(28, 28, 28, 0.8),
+      url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .btn {
+      background: #FFD700;
+      color: #1C1C1C;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    }
+    .btn:hover {
+      background: #CD7F32;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+    }
+
+    /* Section */
+    .section {
+      padding: 80px 20px;
+    }
+    .section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      color: #1C1C1C;
+      text-shadow: 0 2px 4px rgba(205, 127, 50, 0.1);
+    }
+
+    /* Categories */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .category {
+      background: rgba(250, 246, 240, 0.9);
+      border-radius: 20px;
+      overflow: hidden;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(205, 127, 50, 0.1);
+      backdrop-filter: blur(10px);
+      border: 2px solid #CD7F32;
+    }
+    .category img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .category:hover img {
+      transform: scale(1.05);
+    }
+    .category h3 {
+      padding: 20px;
+      background: #FFD700;
+      color: #1C1C1C;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+    .category:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(205, 127, 50, 0.2);
+    }
+
+    /* Products */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: rgba(250, 246, 240, 0.9);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(205, 127, 50, 0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 2px solid #CD7F32;
+    }
+    .product-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+    .product-card h4 {
+      padding: 15px 0 5px;
+      color: #1C1C1C;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .product-card p {
+      padding-bottom: 15px;
+      color: #CD7F32;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(205, 127, 50, 0.2);
+    }
+
+    /* About */
+    .about {
+      background: #FFD700;
+      padding: 60px 20px;
+      text-align: center;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+    }
+    .about h2 {
+      color: #1C1C1C;
+      margin-bottom: 30px;
+    }
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.1rem;
+      color: #1C1C1C;
+    }
+
+    /* Contact */
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(250, 246, 240, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(205, 127, 50, 0.1);
+      backdrop-filter: blur(10px);
+      border: 2px solid #CD7F32;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 2px solid #CD7F32;
+      border-radius: 15px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: rgba(250, 246, 240, 0.8);
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #FFD700;
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+    }
+    .contact-form button {
+      background: #1C1C1C;
+      color: white;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(205, 127, 50, 0.4);
+    }
+    .contact-form button:hover {
+      background: #CD7F32;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(205, 127, 50, 0.6);
+    }
+
+    /* Footer */
+    footer {
+      background: #1C1C1C;
+      color: #fff;
+      padding: 40px 20px 20px;
+      margin-top: 40px;
+      box-shadow: 0 -4px 20px rgba(205, 127, 50, 0.3);
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .footer-section h3 {
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    .footer-section p, .footer-section a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      line-height: 1.8;
+    }
+    .footer-section a:hover {
+      color: white;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .categories, .products {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .section h2 {
+        font-size: 2rem;
+      }
+      .categories, .products {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+      }
+      .category img, .product-card img {
+        height: 220px;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #1C1C1C;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        padding: 1rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(205, 127, 50, 0.3);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .categories, .products {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .category img, .product-card img {
+        height: 250px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .section {
+        padding: 60px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="home.html" class="logo">AuraMode</a>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h1>Step into Style</h1>
+    <p>Discover the latest trends in women's fashion for all seasons</p>
+    <a href="#products" class="btn">Shop Now</a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <h2>Shop by Category</h2>
+  <div class="categories">
+    <div class="category">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Women's Dresses - Elegant and stylish dresses for every occasion">
+      <h3>Dresses</h3>
+    </div>
+    <div class="category">
+      <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=800&q=80" alt="Women's Tops & Blouses - Stylish tops and blouses for every occasion">
+      <h3>Tops & Blouses</h3>
+    </div>
+    <div class="category">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Women's Bottoms - Jeans, skirts, and pants for every style">
+      <h3>Bottoms</h3>
+    </div>
+    <div class="category">
+      <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80" alt="Women's Accessories - Jewelry, bags, and fashion accessories">
+      <h3>Accessories</h3>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <h2>Featured Products</h2>
+  <div class="products">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Floral Summer Dress - Light and comfortable summer dress with floral pattern">
+      <h4>Floral Summer Dress</h4>
+      <p>$89.99</p>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Elegant Evening Gown - Sophisticated black evening dress for special occasions">
+      <h4>Evening Gown</h4>
+      <p>$149.99</p>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=800&q=80" alt="Casual Blouse - Comfortable and stylish blouse for everyday wear">
+      <h4>Casual Blouse</h4>
+      <p>$59.99</p>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="High-Waist Jeans - Trendy high-waist jeans with perfect fit">
+      <h4>High-Waist Jeans</h4>
+      <p>$79.99</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About Us</h2>
+  <p>At AuraMode, we bring you the best and latest in women's fashion trends. Our mission is to make style accessible to everyone without compromising on quality. From casual wear to elegant evening dresses, we have everything you need to express your unique style.</p>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact Us</h2>
+  <form class="contact-form" action="#" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>About AuraMode</h3>
+      <p>We bring you the latest trends in women's fashion with premium quality and affordable prices. Your style, our passion.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <p><a href="home.html">Home</a></p>
+      <p><a href="categories.html">Categories</a></p>
+      <p><a href="product.html">Products</a></p>
+      <p><a href="about.html">About Us</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Customer Service</h3>
+      <p><a href="#contact">Contact Us</a></p>
+      <p><a href="#shipping">Shipping Info</a></p>
+      <p><a href="#returns">Returns</a></p>
+      <p><a href="#faq">FAQ</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Connect With Us</h3>
+      <p><a href="#facebook">Facebook</a></p>
+      <p><a href="#instagram">Instagram</a></p>
+      <p><a href="#twitter">Twitter</a></p>
+      <p><a href="#pinterest">Pinterest</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 AuraMode. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>

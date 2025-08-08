@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraMode - All Products</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      line-height: 1.6;
+      background: #F7E7CE;
+      color: #1C1C1C;
+    }
+    header {
+      background: #1C1C1C;
+      color: #fff;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(205, 127, 50, 0.3);
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #fff;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 215, 0, 0.2);
+      transform: translateY(-2px);
+    }
+    .nav-links a.active {
+      background: rgba(255, 215, 0, 0.3);
+    }
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .page-header {
+      background: #1C1C1C;
+      color: white;
+      text-align: center;
+      padding: 120px 20px 60px;
+      margin-bottom: 40px;
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .page-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .filters {
+      background: rgba(250, 246, 240, 0.9);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 0 20px 30px;
+      backdrop-filter: blur(10px);
+      border: 2px solid #CD7F32;
+    }
+    .filter-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-group label {
+      font-weight: 600;
+      color: #1C1C1C;
+    }
+    .filter-group select {
+      padding: 8px 15px;
+      border: 2px solid #CD7F32;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .products-section {
+      padding: 40px 20px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: rgba(250, 246, 240, 0.9);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(205, 127, 50, 0.1);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 2px solid #CD7F32;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(205, 127, 50, 0.2);
+    }
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+    .product-content {
+      padding: 20px;
+    }
+    .product-content h3 {
+      color: #1C1C1C;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .product-content .category {
+      color: #CD7F32;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .product-content p {
+      color: #1C1C1C;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    .product-content .price {
+      color: #CD7F32;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+    .product-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      background: #FFD700;
+      color: #1C1C1C;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+      text-align: center;
+      flex: 1;
+    }
+    .btn:hover {
+      background: #CD7F32;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: #1C1C1C;
+      color: white;
+    }
+
+    footer {
+      background: #1C1C1C;
+      color: #fff;
+      padding: 40px 20px 20px;
+      margin-top: 60px;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .footer-section h3 {
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    .footer-section p, .footer-section a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      line-height: 1.8;
+    }
+    .footer-section a:hover {
+      color: white;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #1C1C1C;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        padding: 1rem;
+        border-radius: 15px;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+      .filter-row {
+        flex-direction: column;
+        align-items: center;
+      }
+      .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="home.html" class="logo">AuraMode</a>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="product.html" class="active">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+    </nav>
+  </div>
+</header>
+
+<div class="page-header">
+  <h1>All Products</h1>
+  <p>Discover our complete collection of women's fashion</p>
+</div>
+
+<div class="filters">
+  <div class="filter-row">
+    <div class="filter-group">
+      <label for="category">Category:</label>
+      <select id="category">
+        <option value="">All Categories</option>
+        <option value="dresses">Dresses</option>
+        <option value="tops">Tops & Blouses</option>
+        <option value="bottoms">Bottoms</option>
+        <option value="accessories">Accessories</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="price">Price:</label>
+      <select id="price">
+        <option value="">All Prices</option>
+        <option value="0-50">Under $50</option>
+        <option value="50-100">$50 - $100</option>
+        <option value="100-150">$100 - $150</option>
+        <option value="150+">Over $150</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="sort">Sort By:</label>
+      <select id="sort">
+        <option value="newest">Newest</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="popular">Most Popular</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<section class="products-section">
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Summer Floral Dress">
+      <div class="product-content">
+        <h3>Summer Floral Dress</h3>
+        <div class="category">Dresses</div>
+        <p>Light and comfortable summer dress with beautiful floral pattern</p>
+        <div class="price">$89.99</div>
+        <div class="product-actions">
+          <a href="#" class="btn">Add to Cart</a>
+          <a href="#" class="btn btn-secondary">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Evening Gown">
+      <div class="product-content">
+        <h3>Evening Gown</h3>
+        <div class="category">Dresses</div>
+        <p>Sophisticated black evening dress for special occasions</p>
+        <div class="price">$149.99</div>
+        <div class="product-actions">
+          <a href="#" class="btn">Add to Cart</a>
+          <a href="#" class="btn btn-secondary">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=800&q=80" alt="Casual Blouse">
+      <div class="product-content">
+        <h3>Casual Blouse</h3>
+        <div class="category">Tops & Blouses</div>
+        <p>Comfortable and stylish blouse for everyday wear</p>
+        <div class="price">$59.99</div>
+        <div class="product-actions">
+          <a href="#" class="btn">Add to Cart</a>
+          <a href="#" class="btn btn-secondary">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="High-Waist Jeans">
+      <div class="product-content">
+        <h3>High-Waist Jeans</h3>
+        <div class="category">Bottoms</div>
+        <p>Trendy high-waist jeans with perfect fit and comfort</p>
+        <div class="price">$79.99</div>
+        <div class="product-actions">
+          <a href="#" class="btn">Add to Cart</a>
+          <a href="#" class="btn btn-secondary">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80" alt="Statement Necklace">
+      <div class="product-content">
+        <h3>Statement Necklace</h3>
+        <div class="category">Accessories</div>
+        <p>Elegant statement necklace to complete any outfit</p>
+        <div class="price">$29.99</div>
+        <div class="product-actions">
+          <a href="#" class="btn">Add to Cart</a>
+          <a href="#" class="btn btn-secondary">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1564257631407-3deb25e9c8e0?auto=format&fit=crop&w=800&q=80" alt="Silk Blouse">
+      <div class="product-content">
+        <h3>Silk Blouse</h3>
+        <div class="category">Tops & Blouses</div>
+        <p>Elegant silk blouse for professional and formal occasions</p>
+        <div class="price">$89.99</div>
+        <div class="product-actions">
+          <a href="#" class="btn">Add to Cart</a>
+          <a href="#" class="btn btn-secondary">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>About AuraMode</h3>
+      <p>We bring you the latest trends in women's fashion with premium quality and affordable prices. Your style, our passion.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <p><a href="home.html">Home</a></p>
+      <p><a href="categories.html">Categories</a></p>
+      <p><a href="product.html">Products</a></p>
+      <p><a href="about.html">About Us</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Customer Service</h3>
+      <p><a href="#contact">Contact Us</a></p>
+      <p><a href="#shipping">Shipping Info</a></p>
+      <p><a href="#returns">Returns</a></p>
+      <p><a href="#faq">FAQ</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Connect With Us</h3>
+      <p><a href="#facebook">Facebook</a></p>
+      <p><a href="#instagram">Instagram</a></p>
+      <p><a href="#twitter">Twitter</a></p>
+      <p><a href="#pinterest">Pinterest</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 AuraMode. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('active');
+  }
+
+  // Product data
+  const products = [
+    {
+      id: 1,
+      name: "Summer Floral Dress",
+      category: "dresses",
+      price: 89.99,
+      image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+      description: "Light and comfortable summer dress with beautiful floral pattern"
+    },
+    {
+      id: 2,
+      name: "Evening Gown",
+      category: "dresses",
+      price: 149.99,
+      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80",
+      description: "Sophisticated black evening dress for special occasions"
+    },
+    {
+      id: 3,
+      name: "Casual Blouse",
+      category: "tops",
+      price: 59.99,
+      image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=800&q=80",
+      description: "Comfortable and stylish blouse for everyday wear"
+    },
+    {
+      id: 4,
+      name: "High-Waist Jeans",
+      category: "bottoms",
+      price: 79.99,
+      image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80",
+      description: "Trendy high-waist jeans with perfect fit and comfort"
+    },
+    {
+      id: 5,
+      name: "Statement Necklace",
+      category: "accessories",
+      price: 29.99,
+      image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80",
+      description: "Elegant statement necklace to complete any outfit"
+    },
+    {
+      id: 6,
+      name: "Silk Blouse",
+      category: "tops",
+      price: 89.99,
+      image: "https://images.unsplash.com/photo-1564257631407-3deb25e9c8e0?auto=format&fit=crop&w=800&q=80",
+      description: "Elegant silk blouse for professional and formal occasions"
+    }
+  ];
+
+  let filteredProducts = [...products];
+
+  // Initialize filters
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add event listeners to filters
+    document.getElementById('category').addEventListener('change', filterProducts);
+    document.getElementById('price').addEventListener('change', filterProducts);
+    document.getElementById('sort').addEventListener('change', filterProducts);
+    
+    // Initial render
+    renderProducts(products);
+  });
+
+  function filterProducts() {
+    const categoryFilter = document.getElementById('category').value;
+    const priceFilter = document.getElementById('price').value;
+    const sortFilter = document.getElementById('sort').value;
+
+    // Apply category filter
+    let filtered = products.filter(product => {
+      if (categoryFilter && product.category !== categoryFilter) {
+        return false;
+      }
+      return true;
+    });
+
+    // Apply price filter
+    if (priceFilter) {
+      const [min, max] = priceFilter.split('-').map(Number);
+      filtered = filtered.filter(product => {
+        if (max) {
+          return product.price >= min && product.price <= max;
+        } else {
+          return product.price >= min;
+        }
+      });
+    }
+
+    // Apply sorting
+    switch(sortFilter) {
+      case 'price-low':
+        filtered.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-high':
+        filtered.sort((a, b) => b.price - a.price);
+        break;
+      case 'popular':
+        // Simulate popularity by random sorting
+        filtered.sort(() => Math.random() - 0.5);
+        break;
+      case 'newest':
+      default:
+        // Keep original order
+        break;
+    }
+
+    filteredProducts = filtered;
+    renderProducts(filtered);
+  }
+
+  function renderProducts(productsToRender) {
+    const productsGrid = document.querySelector('.products-grid');
+    productsGrid.innerHTML = '';
+
+    if (productsToRender.length === 0) {
+      productsGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+          <h3 style="color: #1C1C1C; margin-bottom: 10px;">No products found</h3>
+          <p style="color: #CD7F32;">Try adjusting your filters to see more products.</p>
+        </div>
+      `;
+      return;
+    }
+
+    productsToRender.forEach(product => {
+      const productCard = document.createElement('div');
+      productCard.className = 'product-card';
+      productCard.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <div class="product-content">
+          <h3>${product.name}</h3>
+          <div class="category">${getCategoryName(product.category)}</div>
+          <p>${product.description}</p>
+          <div class="price">$${product.price.toFixed(2)}</div>
+          <div class="product-actions">
+            <a href="#" class="btn" onclick="addToCart(${product.id})">Add to Cart</a>
+            <a href="#" class="btn btn-secondary" onclick="viewDetails(${product.id})">View Details</a>
+          </div>
+        </div>
+      `;
+      productsGrid.appendChild(productCard);
+    });
+  }
+
+  function getCategoryName(category) {
+    const categories = {
+      'dresses': 'Dresses',
+      'tops': 'Tops & Blouses',
+      'bottoms': 'Bottoms',
+      'accessories': 'Accessories'
+    };
+    return categories[category] || category;
+  }
+
+  function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (product) {
+      alert(`Added ${product.name} to cart!`);
+      // Here you would typically add to cart functionality
+    }
+  }
+
+  function viewDetails(productId) {
+    const product = products.find(p => p.id === productId);
+    if (product) {
+      alert(`Viewing details for ${product.name}`);
+      // Here you would typically navigate to product detail page
+    }
+  }
+
+  // Clear filters function
+  function clearFilters() {
+    document.getElementById('category').value = '';
+    document.getElementById('price').value = '';
+    document.getElementById('sort').value = 'newest';
+    filterProducts();
+  }
+</script>
+
+</body>
+</html>
